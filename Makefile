@@ -2,7 +2,7 @@ NAME		= alum1
 
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
-INC			= -I inc
+INC			= -MMD -MP -I inc
 
 SRC_DIR		= src
 OBJ_DIR		= obj
@@ -28,5 +28,7 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
+-include $(DEPS)
 
 .PHONY: all clean fclean re
